@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="نمای خلاصه تنظیمات فریمور Marlin پرینتر Gada Monster 8">
+  <title>تنظیمات پرینتر | Gada Monster 8</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #111a2d;
+      --surface-raised: #162239;
+      --border: #273550;
+      --text: #edf3ff;
+      --muted: #9cacc6;
+      --accent: #61d5c3;
+      --blue: #81aaff;
+      --amber: #f5c46b;
+      --green: #67d6a2;
+      --red: #ff8e9b;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 0%, #17304a 0, transparent 35rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      line-height: 1.8;
+    }
+
+    a { color: inherit; }
+
+    .container {
+      width: min(1120px, calc(100% - 36px));
+      margin-inline: auto;
+    }
+
+    .hero {
+      padding: 54px 0 34px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      margin: 8px 0 4px;
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      line-height: 1.35;
+    }
+
+    .subtitle { margin: 0; color: var(--muted); }
+
+    .hero-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 15px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-raised);
+      color: var(--text);
+      font: inherit;
+      font-size: .9rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button:hover { border-color: var(--accent); }
+    .button.primary { border-color: transparent; background: var(--accent); color: #08201e; font-weight: 700; }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .badge {
+      padding: 4px 11px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #101b2c;
+      color: #cfdbef;
+      font-size: .8rem;
+    }
+
+    main { padding: 30px 0 64px; }
+
+    .overview {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat, .panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #142037, var(--surface));
+    }
+
+    .stat { min-height: 118px; padding: 18px; }
+    .stat-label { color: var(--muted); font-size: .84rem; }
+    .stat-value { display: block; margin-top: 6px; font-size: 1.5rem; font-weight: 700; }
+    .stat-detail { color: var(--muted); font-size: .8rem; }
+
+    .section { margin-top: 30px; scroll-margin-top: 20px; }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 0 0 12px;
+    }
+
+    h2 { margin: 0; font-size: 1.3rem; }
+    .section-note { color: var(--muted); font-size: .8rem; }
+
+    .panel { padding: 8px 20px; }
+
+    .settings {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 36px;
+    }
+
+    .setting {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid #22304a;
+    }
+
+    .setting:nth-last-child(-n + 2) { border-bottom: 0; }
+    .label { color: var(--muted); }
+
+    code, .value {
+      color: var(--text);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: .91rem;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
+
+    code {
+      padding: 2px 7px;
+      border: 1px solid #2a3a57;
+      border-radius: 7px;
+      background: #0d1728;
+      white-space: nowrap;
+    }
+
+    .status { font-family: Tahoma, "Segoe UI", sans-serif; font-size: .85rem; }
+    .enabled { color: var(--green); }
+    .disabled { color: var(--amber); }
+
+    .notice {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 16px 18px;
+      border: 1px solid #66502b;
+      border-radius: 14px;
+      background: #241e14;
+      color: #f4d899;
+      font-size: .9rem;
+    }
+
+    .notice strong { color: #ffe4a8; }
+    .footer { margin-top: 34px; color: var(--muted); font-size: .82rem; text-align: center; }
+
+    @media (max-width: 760px) {
+      .hero-row { align-items: flex-start; flex-direction: column; }
+      .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .settings { grid-template-columns: 1fr; }
+      .setting:nth-last-child(-n + 2) { border-bottom: 1px solid #22304a; }
+      .setting:last-child { border-bottom: 0; }
+      .panel { padding-inline: 16px; }
+    }
+
+    @media (max-width: 420px) {
+      .container { width: min(100% - 24px, 1120px); }
+      .overview { gap: 9px; }
+      .stat { min-height: 108px; padding: 13px; }
+      .stat-value { font-size: 1.2rem; }
+      .setting { gap: 10px; }
+      .value, code { font-size: .82rem; }
+    }
+
+    @media print {
+      :root { color-scheme: light; }
+      body { background: #fff; color: #172033; font-size: 10pt; }
+      .hero { padding: 12px 0; }
+      .actions { display: none; }
+      .stat, .panel { background: #fff; border-color: #ccd3df; break-inside: avoid; }
+      .badge, code { background: #f3f5f8; color: #172033; border-color: #ccd3df; }
+      .label, .stat-label, .stat-detail, .subtitle, .section-note, .footer { color: #526078; }
+      .setting { border-color: #e0e4eb; }
+      code, .value { color: #172033; }
+      .notice { background: #fff9e9; color: #514019; }
+      .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-row">
+        <div>
+          <div class="eyebrow">MARLIN FIRMWARE · نمای تنظیمات</div>
+          <h1>Gada Monster 8</h1>
+          <p class="subtitle">خلاصهٔ پیکربندی فریمور و مشخصات اصلی پرینتر</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="#hardware">مشاهدهٔ بخش‌ها</a>
+          <button class="button primary" type="button" onclick="window.print()">چاپ / ذخیره PDF</button>
+        </div>
+      </div>
+      <div class="badges" aria-label="ویژگی‌های اصلی">
+        <span class="badge">MKS Monster8</span>
+        <span class="badge">CoreXY</span>
+        <span class="badge">BLTouch</span>
+        <span class="badge">Marlin 2.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="overview" aria-label="خلاصه سریع">
+      <article class="stat">
+        <span class="stat-label">حجم ساخت</span>
+        <strong class="stat-value" dir="ltr">800 × 800 × 800</strong>
+        <span class="stat-detail">میلی‌متر · X × Y × Z</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">تعداد اکسترودر</span>
+        <strong class="stat-value">۱</strong>
+        <span class="stat-detail">فیلامنت 1.75 میلی‌متری</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">تراز بستر</span>
+        <strong class="stat-value">Bilinear</strong>
+        <span class="stat-detail">شبکهٔ ۳ × ۳ با BLTouch</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">موتورهای Z</span>
+        <strong class="stat-value">۴ عدد</strong>
+        <span class="stat-detail">هم‌ترازی خودکار با G34</span>
+      </article>
+    </section>
+
+    <section class="section" id="hardware">
+      <div class="section-heading">
+        <h2>سخت‌افزار و ابعاد</h2>
+        <span class="section-note">تنظیمات برد و محدودهٔ حرکتی</span>
+      </div>
+      <div class="panel settings">
+        <div class="setting"><span class="label">برد اصلی</span><code>BOARD_MKS_MONSTER8</code></div>
+        <div class="setting"><span class="label">ساختار حرکتی</span><code>COREXY</code></div>
+        <div class="setting"><span class="label">تعداد اکسترودر</span><span class="value">1</span></div>
+        <div class="setting"><span class="label">قطر اسمی فیلامنت</span><span class="value">1.75 mm</span></div>
+        <div class="setting"><span class="label">ابعاد تخت X / Y</span><span class="value">800 / 800 mm</span></div>
+        <div class="setting"><span class="label">محدودهٔ Z</span><span class="value">0–800 mm</span></div>
+        <div class="setting"><span class="label">درایورهای X / Y / Z</span><span class="value">DRV8825</span></div>
+        <div class="setting"><span class="label">درایورهای Z2 / Z3 / Z4</span><span class="value">DRV8825</span></div>
+        <div class="setting"><span class="label">جهت Home محور X</span><span class="value">MIN (−)</span></div>
+        <div class="setting"><span class="label">جهت Home محور Y</span><span class="value">MAX (+)</span></div>
+        <div class="setting"><span class="label">جهت Home محور Z</span><span class="value">MIN (−)</span></div>
+        <div class="setting"><span class="label">سافت‌اند استاپ‌ها</span><span class="status enabled">حداقل و حداکثر فعال</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="motion">
+      <div class="section-heading">
+        <h2>حرکت و کالیبراسیون</h2>
+        <span class="section-note">مقادیر پیش‌فرض قابل تغییر با G-code</span>
+      </div>
+      <div class="panel settings">
+        <div class="setting"><span class="label">گام‌ها X / Y / Z / E</span><code>476.6 / 476.6 / 3280 / 195.24 steps/mm</code></div>
+        <div class="setting"><span class="label">حداکثر سرعت X / Y / Z / E</span><code>650 / 650 / 5 / 45 mm/s</code></div>
+        <div class="setting"><span class="label">حداکثر شتاب X / Y / Z / E</span><code>2500 / 2500 / 100 / 5000 mm/s²</code></div>
+        <div class="setting"><span class="label">شتاب چاپ</span><span class="value">900 mm/s²</span></div>
+        <div class="setting"><span class="label">شتاب حرکت آزاد</span><span class="value">2500 mm/s²</span></div>
+        <div class="setting"><span class="label">شتاب Retract</span><span class="value">1250 mm/s²</span></div>
+        <div class="setting"><span class="label">مدل Jerk</span><code>CLASSIC_JERK</code></div>
+        <div class="setting"><span class="label">جهت موتور اکسترودر</span><span class="status enabled">معکوس فعال</span></div>
+        <div class="setting"><span class="label">جلوگیری از اکسترود سرد</span><span class="status enabled">فعال · حداقل 170°C</span></div>
+        <div class="setting"><span class="label">حداکثر طول اکسترود پیوسته</span><span class="value">200 mm</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="leveling">
+      <div class="section-heading">
+        <h2>پراب و تراز بستر</h2>
+        <span class="section-note">اندازه‌گیری فیزیکی offset پیش از چاپ ضروری است</span>
+      </div>
+      <div class="panel settings">
+        <div class="setting"><span class="label">نوع پراب</span><code>BLTouch</code></div>
+        <div class="setting"><span class="label">اتصال پراب</span><span class="value">Z-MIN · PB12</span></div>
+        <div class="setting"><span class="label">استفاده از پراب برای Home محور Z</span><span class="status enabled">فعال</span></div>
+        <div class="setting"><span class="label">روش تراز</span><code>AUTO_BED_LEVELING_BILINEAR</code></div>
+        <div class="setting"><span class="label">تراکم شبکهٔ اندازه‌گیری</span><span class="value">3 × 3</span></div>
+        <div class="setting"><span class="label">فاصلهٔ پراب تا نازل X / Y / Z</span><code>32 / 35 / 0 mm</code></div>
+        <div class="setting"><span class="label">سرعت حرکت X/Y بین نقاط</span><span class="value">100 mm/s</span></div>
+        <div class="setting"><span class="label">سرعت حرکت Z سریع / دقیق</span><span class="value">4 / 2 mm/s</span></div>
+        <div class="setting"><span class="label">فاصلهٔ امن بین نقاط</span><span class="value">5 mm</span></div>
+        <div class="setting"><span class="label">هم‌ترازی خودکار چهار موتور Z</span><span class="status enabled">فعال · G34</span></div>
+        <div class="setting"><span class="label">ارتفاع محو تدریجی اصلاح تراز</span><span class="value">10 mm</span></div>
+        <div class="setting"><span class="label">ذخیرهٔ وضعیت تراز بعد از G28</span><span class="status disabled">گزینهٔ بازیابی فعال نیست</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="temperature">
+      <div class="section-heading">
+        <h2>دما و گرم‌کن‌ها</h2>
+        <span class="section-note">مقادیر حفاظتی و کنترل دما</span>
+      </div>
+      <div class="panel settings">
+        <div class="setting"><span class="label">حسگر نازل / تخت</span><span class="value">نوع 1 / نوع 1</span></div>
+        <div class="setting"><span class="label">حداکثر دمای نازل</span><span class="value">275°C</span></div>
+        <div class="setting"><span class="label">حداکثر دمای تخت</span><span class="value">150°C</span></div>
+        <div class="setting"><span class="label">حداقل دمای گرم‌کن‌ها</span><span class="value">5°C</span></div>
+        <div class="setting"><span class="label">کنترل PID نازل</span><span class="status enabled">فعال</span></div>
+        <div class="setting"><span class="label">ضرایب PID نازل Kp / Ki / Kd</span><code>22.20 / 1.08 / 114.00</code></div>
+        <div class="setting"><span class="label">کنترل PID تخت</span><span class="status disabled">غیرفعال · Bang-Bang</span></div>
+        <div class="setting"><span class="label">محافظت حرارتی نازل و تخت</span><span class="status enabled">فعال</span></div>
+        <div class="setting"><span class="label">پیش‌گرم PLA</span><span class="value">نازل 180°C · تخت 70°C</span></div>
+        <div class="setting"><span class="label">پیش‌گرم ABS</span><span class="value">نازل 240°C · تخت 110°C</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="system">
+      <div class="section-heading">
+        <h2>ارتباط و ذخیره‌سازی</h2>
+        <span class="section-note">رابط‌های فعال فریمور</span>
+      </div>
+      <div class="panel settings">
+        <div class="setting"><span class="label">درگاه سریال اصلی</span><span class="value">USB (−1) · 250000 baud</span></div>
+        <div class="setting"><span class="label">درگاه سریال دوم</span><span class="value">Port 1 · 250000 baud</span></div>
+        <div class="setting"><span class="label">ذخیره‌سازی EEPROM</span><span class="status enabled">فعال · M500 / M501 / M502</span></div>
+        <div class="setting"><span class="label">پشتیبانی کارت SD</span><span class="status enabled">فعال</span></div>
+        <div class="setting"><span class="label">زبان LCD</span><span class="value">English</span></div>
+        <div class="setting"><span class="label">شروع خودکار زمان‌سنج چاپ</span><span class="status enabled">فعال</span></div>
+      </div>
+    </section>
+
+    <aside class="notice">
+      <span aria-hidden="true">⚠</span>
+      <div><strong>یادآوری ایمنی:</strong> این صفحه مقادیر پیکربندی فریمور را نشان می‌دهد، نه وضعیت زندهٔ دستگاه. پیش از حرکت محورها، مقیاس 800×800، جهت هوم، سیم‌کشی BLTouch و offset واقعی پراب را بررسی کنید. مقادیر PID و Steps/mm نیز باید با سخت‌افزار واقعی کالیبره شوند.</div>
+    </aside>
+
+    <p class="footer">منبع: <code>Marlin/Configuration.h</code> و <code>Marlin/Configuration_adv.h</code> · صفحهٔ محلی و بدون وابستگی خارجی</p>
+  </main>
+</body>
+</html>
