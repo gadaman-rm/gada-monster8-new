@@ -924,11 +924,11 @@
  * Override with M203
  *                                      X, Y, Z [, I [, J [, K]]], E0 [, E1[, E2...]]
  */
-#define DEFAULT_MAX_FEEDRATE          { 200, 200, 5, 300 }
+#define DEFAULT_MAX_FEEDRATE          { 150, 150, 5, 300 }
 
 #define LIMITED_MAX_FR_EDITING        // Limit edit via M203 or LCD to MAX_FEEDRATE_EDIT_VALUES
 #if ENABLED(LIMITED_MAX_FR_EDITING)
-  #define MAX_FEEDRATE_EDIT_VALUES    { 200, 200, 10, 50 } // ...or, set your own edit limits
+  #define MAX_FEEDRATE_EDIT_VALUES    { 150, 150, 10, 50 } // ...or, set your own edit limits
 #endif
 
 /**
